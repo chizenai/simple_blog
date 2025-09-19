@@ -4,14 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>我的博客</title>
-    <!-- 引入Vue.js -->
-    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
-    <!-- 引入axios用于HTTP请求 -->
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <!-- 引入Element UI组件库 -->
-    <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
-    <script src="https://unpkg.com/element-ui/lib/index.js"></script>
-    <!-- 引入CSS样式 -->
+    <!-- 引入Element Plus样式 -->
+    <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+    <!-- 引入自定义样式 -->
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -24,161 +19,15 @@
             margin: 0 auto;
             padding: 20px;
         }
-        .header {
-            background-color: #1890ff;
-            color: white;
-            padding: 20px;
+        .no-articles {
             text-align: center;
-            margin-bottom: 20px;
-            border-radius: 4px;
-        }
-        .header h1 {
-            margin: 0;
-            font-size: 32px;
-        }
-        .article-list {
-            background-color: white;
-            padding: 20px;
-            border-radius: 4px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-        .article-item {
-            padding: 15px 0;
-            border-bottom: 1px solid #f0f0f0;
-        }
-        .article-item:last-child {
-            border-bottom: none;
-        }
-        .article-title {
-            font-size: 20px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-        .article-title a {
-            color: #333;
-            text-decoration: none;
-        }
-        .article-title a:hover {
-            color: #1890ff;
-        }
-        .article-meta {
+            padding: 30px 0;
             color: #999;
-            font-size: 14px;
-            margin-bottom: 10px;
-        }
-        .article-content {
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 10px;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .article-actions {
-            text-align: right;
-        }
-        .action-button {
-            margin-left: 10px;
-        }
-        .article-detail {
-            background-color: white;
-            padding: 20px;
-            border-radius: 4px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-        .detail-title {
-            font-size: 24px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-        .detail-meta {
-            color: #999;
-            font-size: 14px;
-            margin-bottom: 20px;
-            text-align: center;
-            border-bottom: 1px solid #f0f0f0;
-            padding-bottom: 10px;
-        }
-        .detail-content {
-            color: #333;
-            line-height: 1.8;
-            white-space: pre-wrap;
-        }
-        .form-container {
-            background-color: white;
-            padding: 20px;
-            border-radius: 4px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-        .btn-back {
-            margin-bottom: 20px;
-        }
-        .create-btn {
-            margin-bottom: 20px;
         }
     </style>
 </head>
 <body>
-    <div class="container" id="app">
-        <div class="header">
-            <h1>我的博客</h1>
-        </div>
-
-        <!-- 文章列表 -->
-        <div v-if="view === 'list'" class="article-list">
-            <el-button type="primary" class="create-btn" @click="showCreateForm">写文章</el-button>
-            <div v-if="articles.length > 0">
-                <div v-for="article in articles" :key="article.id" class="article-item">
-                    <div class="article-title">
-                        <a href="javascript:void(0);" @click="showArticleDetail(article.id)">{{ article.title }}</a>
-                    </div>
-                    <div class="article-meta">
-                        创建时间: {{ formatDate(article.created_at) }} | 更新时间: {{ formatDate(article.updated_at) }}
-                    </div>
-                    <div class="article-content">{{ article.content }}</div>
-                    <div class="article-actions">
-                        <el-button type="primary" size="small" class="action-button" @click="showArticleDetail(article.id)">查看</el-button>
-                        <el-button type="success" size="small" class="action-button" @click="showEditForm(article.id)">编辑</el-button>
-                        <el-button type="danger" size="small" class="action-button" @click="deleteArticle(article.id)">删除</el-button>
-                    </div>
-                </div>
-            </div>
-            <div v-else class="no-articles">
-                <p>暂无文章，点击"写文章"按钮创建第一篇文章吧！</p>
-            </div>
-        </div>
-
-        <!-- 文章详情 -->
-        <div v-if="view === 'detail'" class="article-detail">
-            <el-button class="btn-back" @click="showArticleList">返回列表</el-button>
-            <div v-if="currentArticle" class="detail-content">
-                <h2 class="detail-title">{{ currentArticle.title }}</h2>
-                <div class="detail-meta">
-                    创建时间: {{ formatDate(currentArticle.created_at) }} | 更新时间: {{ formatDate(currentArticle.updated_at) }}
-                </div>
-                <div class="detail-content">{{ currentArticle.content }}</div>
-            </div>
-        </div>
-
-        <!-- 创建/编辑文章表单 -->
-        <div v-if="view === 'create' || view === 'edit'" class="form-container">
-            <el-button class="btn-back" @click="showArticleList">返回列表</el-button>
-            <el-form :model="form" label-width="80px">
-                <el-form-item label="标题">
-                    <el-input v-model="form.title" placeholder="请输入文章标题"></el-input>
-                </el-form-item>
-                <el-form-item label="内容">
-                    <el-input type="textarea" v-model="form.content" :rows="15" placeholder="请输入文章内容"></el-input>
-                </el-form-item>
-                <el-form-item>
-                    <el-button type="primary" @click="saveArticle">{{ view === 'create' ? '创建' : '更新' }}</el-button>
-                </el-form-item>
-            </el-form>
-        </div>
-    </div>
-
-    <script src="app.js"></script>
+    <div id="app"></div>
+    <script type="module" src="/js/main.js"></script>
 </body>
 </html>

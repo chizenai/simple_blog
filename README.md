@@ -1,10 +1,10 @@
-# 简单博客系统（Vue+PHP）
+# 简单博客系统（Vue 3 + PHP）
 
-这是一个基于Vue.js和PHP的简单博客系统，支持基本的文章增删改查功能。
+这是一个基于 Vue 3 和 PHP 的现代化博客系统，支持基本的文章增删改查功能。
 
 ## 系统概述
 
-- **前端**：Vue.js 2.x + Element UI
+- **前端**：Vue 3 + Vue Router + Element Plus + Axios + Vite
 - **后端**：PHP（原生）
 - **数据库**：MySQL
 - **功能**：文章的创建、查看、编辑、删除
@@ -17,6 +17,7 @@
 - PHP 5.6+（推荐PHP 7.x+）
 - MySQL 5.6+（通过小皮面板集成环境）
 - 小皮面板环境
+- Node.js 14+（已安装）
 
 ### 2. 数据库配置
 
@@ -35,9 +36,21 @@
 2. 打开浏览器，访问 http://aaa/init_db.php 来初始化数据库
 3. 初始化成功后，会自动创建blog数据库、articles表，并插入两篇示例文章
 
-### 4. 访问系统
+### 4. 前端项目安装
 
-初始化完成后，打开浏览器，访问 http://aaa/ 即可使用博客系统
+#### 方法一：使用启动脚本（推荐）
+
+1. 双击 `start.bat` 文件
+2. 如果是第一次运行，脚本会自动安装依赖
+3. 安装完成后，开发服务器将在 http://localhost:3000 启动
+
+#### 方法二：手动启动
+
+1. 打开命令提示符或 PowerShell
+2. 进入项目目录：`cd d:/phpstudy_pro/WWW/aaa`
+3. 安装依赖（如果是第一次运行）：`npm install`
+4. 启动开发服务器：`npm run dev`
+5. 在浏览器中访问 http://localhost:3000
 
 ## 使用说明
 
@@ -70,13 +83,24 @@ aaa/
 ├── db_config.php      # 数据库配置文件
 ├── init_db.php        # 数据库初始化脚本
 ├── index.html         # 前端入口文件
-├── app.js             # Vue应用脚本
+├── js/
+│   ├── App.vue        # 主应用组件
+│   ├── main.js        # 应用入口文件
+│   ├── router.js      # 路由配置
+│   └── views/         # 页面组件
+│       ├── Home.vue   # 首页
+│       ├── Articles.vue # 文章列表页
+│       ├── Article.vue # 文章详情页
+│       ├── ArticleEdit.vue # 文章编辑页
+│       └── About.vue   # 关于页面
+├── package.json       # 项目依赖配置
+├── vite.config.js     # Vite 配置文件
+├── start.bat          # Windows 启动脚本
 ├── get_articles.php   # 获取文章列表API
 ├── get_article.php    # 获取单篇文章API
 ├── add_article.php    # 添加文章API
 ├── update_article.php # 更新文章API
-├── delete_article.php # 删除文章API
-└── README.md          # 项目说明文档
+└── delete_article.php # 删除文章API
 ```
 
 ## 注意事项
@@ -85,3 +109,4 @@ aaa/
 2. 在生产环境中，建议修改数据库默认密码，并加强安全措施
 3. 如需修改数据库连接信息，请编辑 `db_config.php` 文件
 4. 小皮面板环境下，默认端口为80，无需额外配置
+5. 前端开发服务器运行在 http://localhost:3000，后端API通过代理访问
