@@ -1,0 +1,28 @@
+# Apache配置文件
+
+# 启用重写引擎
+RewriteEngine On
+
+# 确保在目录请求时正确处理
+DirectoryIndex index.html
+
+# 允许从任何来源访问（开发环境）
+Header set Access-Control-Allow-Origin "*"
+Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+Header set Access-Control-Allow-Headers "Content-Type"
+
+# 处理OPTIONS请求
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=200,L]
+
+# 保护PHP配置文件不被直接访问
+<Files "db_config.php">
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# 保护初始化脚本不被直接访问
+<Files "init_db.php">
+    Order Deny,Allow
+    Deny from all
+</Files>

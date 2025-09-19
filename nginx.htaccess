@@ -1,0 +1,28 @@
+# Nginx配置文件
+
+# 以下配置需要在Nginx服务器的server块中添加
+
+# 设置默认文档
+index index.html;
+
+# 允许从任何来源访问（开发环境）
+add_header Access-Control-Allow-Origin *;
+add_header Access-Control-Allow-Methods GET,POST,OPTIONS;
+add_header Access-Control-Allow-Headers Content-Type;
+
+# 处理OPTIONS请求
+if ($request_method = 'OPTIONS') {
+    return 200;
+}
+
+# 保护PHP配置文件不被直接访问
+location ~ /db_config\.php$ {
+    deny all;
+    return 403;
+}
+
+# 保护初始化脚本不被直接访问
+location ~ /init_db\.php$ {
+    deny all;
+    return 403;
+}
