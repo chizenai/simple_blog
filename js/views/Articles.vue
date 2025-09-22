@@ -31,12 +31,14 @@
 
 <script>
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import axios from 'axios'
 
 export default {
   name: 'Articles',
   setup() {
+    const router = useRouter()
     const articles = ref([])
 
     const formatDate = (dateString) => {

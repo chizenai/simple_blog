@@ -4,6 +4,8 @@ header('Content-Type: application/json');
 
 // 包含数据库配置
 require_once 'db_config.php';
+// 包含Redis配置
+require_once 'redis_config.php';
 
 // 检查请求方法是否为POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -40,6 +42,11 @@ $sql = "UPDATE articles SET title = '$title', content = '$content' WHERE id = $i
 if ($conn->query($sql) === TRUE) {
     // 检查是否有行被更新
     if ($conn->affected_rows > 0) {
+        // 清除单篇文章缓存
+        cacheDelete('article_' . $id);
+        // 清除文章列表缓存
+        cacheDelete('articles_list');
+        
         echo json_encode(array(
             'success' => true,
             'message' => '文章更新成功'
